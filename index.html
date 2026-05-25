@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ليمونازا كب كيك | فن صناعة الحلويات</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#CA3668',
+                            coral: '#F2686F',
+                            orange: '#F68E53',
+                            peach: '#FCBC70',
+                            cream: '#FFDCA2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Reem+Kufi:wght@400;700&family=Montserrat:wght@400;700&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="body" class="font-cairo overflow-x-hidden">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar"
+        class="fixed w-full z-50 top-0 left-0 transition-all duration-300 border-b backdrop-blur-xl shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-18 py-3">
+                <!-- Logo (no animation, fixed position) -->
+                <a href="#home" class="flex items-center gap-3 no-underline">
+                    <div class="logo-box bg-white rounded-xl p-1.5 flex-shrink-0">
+                        <img src="assets/logo.png" alt="ليمونازا" class="h-9 w-9 object-contain">
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-xl font-bold tracking-tight logo-text uppercase">Limonaza</span>
+
+                        <span
+                            class="text-[9px] text-brand-coral font-bold tracking-widest uppercase hidden sm:block">Cupcakes</span>
+                    </div>
+                </a>
+
+                <!-- Desktop nav links -->
+                <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+                    <a href="#home" class="nav-link">البداية</a>
+                    <a href="#menu" class="nav-link">قائمتنا</a>
+                    <a href="#chef" class="nav-link">سر جودتنا</a>
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle" onclick="toggleTheme()"
+                        class="flex items-center gap-2 px-4 py-2 rounded-full border transition-all text-xs font-bold"
+                        title="تغيير المظهر">
+                        <i class="fas fa-palette"></i>
+                        <span id="theme-label">مظهر حلو</span>
+                    </button>
+                    <a href="#contact"
+                        class="btn-cta bg-yellow-400 text-black px-6 py-2.5 rounded-full font-bold hover:bg-yellow-300 transition-all shadow-lg shadow-yellow-400/20">اطلب
+                        الآن</a>
+                </div>
+
+                <!-- Mobile buttons -->
+                <div class="md:hidden flex items-center gap-3">
+                    <button onclick="toggleTheme()" class="text-yellow-400 p-2" title="تغيير المظهر"><i
+                            class="fas fa-palette text-lg"></i></button>
+                    <button id="mobile-btn" onclick="toggleMenu()" class="text-yellow-400 p-2"><i
+                            class="fas fa-bars text-xl" id="menu-icon"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden backdrop-blur-xl border-t">
+            <div class="flex flex-col py-6 px-4 gap-4 text-center">
+                <a href="#home" onclick="closeMenu()" class="nav-link text-lg font-bold py-3 border-b">البداية</a>
+                <a href="#menu" onclick="closeMenu()" class="nav-link text-lg font-bold py-3 border-b">قائمتنا</a>
+                <a href="#chef" onclick="closeMenu()" class="nav-link text-lg font-bold py-3 border-b">سر جودتنا</a>
+                <a href="#contact" onclick="closeMenu()" class="btn-cta font-bold py-3 rounded-full mt-2">اطلب الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section id="home" class="hero-section min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-gradient-to-bl from-yellow-400/10 via-transparent to-transparent pointer-events-none">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-10">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
+                <!-- Text -->
+                <div class="w-full md:w-1/2 text-center md:text-right" data-aos="fade-left">
+                    <span
+                        class="hero-badge inline-block text-yellow-400 border-r-4 border-yellow-400 pr-4 text-xs md:text-sm font-bold tracking-widest uppercase mb-6">مرحبا
+                        بك في ليمونازا</span>
+                    <h1
+                        class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-reem leading-tight mb-6 hero-title">
+                        بيد <span class="text-yellow-400 title-accent">حنونة</span><br>
+                        وشف فنان
+                    </h1>
+                    <p
+                        class="text-gray-400 text-base md:text-lg leading-relaxed mb-8 max-w-md mx-auto md:mx-0 hero-subtitle">
+                        ليمونازا ليست مجرد مخبز، بل هي سيمفونية من النكهات الأصيلة الممزوجة بالحب والإتقان في قلب اليمن.
+                        كل كب كيك يحكي قصة.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                        <a href="#menu"
+                            class="btn-primary px-8 py-4 rounded-2xl font-bold text-center transition-all">استكشف
+                            القائمة</a>
+                        <a href="#contact"
+                            class="px-8 py-4 rounded-2xl font-bold text-center border border-white/20 text-white hover:bg-white/5 transition-all">اطلب
+                            الآن ⟵</a>
+                    </div>
+                </div>
+
+                <!-- Image -->
+                <div class="w-full md:w-1/2" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="relative max-w-sm mx-auto md:max-w-none">
+                        <div class="absolute -inset-8 bg-yellow-400/15 rounded-full blur-3xl"></div>
+                        <img src="assets/hero.jpg" alt="كب كيك ليمونازا"
+                            class="hero-img relative rounded-3xl shadow-2xl w-full object-cover aspect-[4/5] md:aspect-[3/4] md:-rotate-2 md:hover:rotate-0"
+                            style="opacity: 1 !important;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CHEF SECTION ========== -->
+    <section id="chef" class="chef-section py-20 md:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20">
+                <div class="w-full md:w-1/2 text-center md:text-right" data-aos="fade-right">
+                    <span class="text-yellow-400 text-xs font-bold tracking-widest uppercase mb-4 block">سر
+                        نجاحنا</span>
+                    <h2 class="text-4xl md:text-5xl font-bold font-reem mb-6 chef-title">قصة الحنان والإتقان</h2>
+                    <p class="text-gray-400 text-base md:text-lg leading-loose mb-8 chef-text">
+                        خلف كل قطعة كب كيك قصة شغف حقيقية. نستخدم وصفاتنا الأصيلة التي لن تجدها في أي مكان آخر، نزن كل
+                        جرام بعناية لنضمن قوامًا هشًا يذوب على اللسان مع أول قضمة.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto md:mx-0">
+                        <div class="feature-card rounded-2xl p-4 flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 flex-shrink-0">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="font-bold text-sm text-right chef-title">وصفات حصرية</span>
+                        </div>
+                        <div class="feature-card rounded-2xl p-4 flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 flex-shrink-0">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="font-bold text-sm text-right chef-title">فنان حلويات</span>
+                        </div>
+                        <div class="feature-card rounded-2xl p-4 flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 flex-shrink-0">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <span class="font-bold text-sm text-right chef-title">مكونات طبيعية</span>
+                        </div>
+                        <div class="feature-card rounded-2xl p-4 flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 flex-shrink-0">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <span class="font-bold text-sm text-right chef-title">توصيل سريع</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2" data-aos="fade-up">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1470&fit=crop"
+                            alt="يد الشيف"
+                            class="rounded-3xl w-full object-cover h-72 md:h-auto aspect-[4/3] shadow-2xl">
+                        <div
+                            class="chef-quote absolute -bottom-4 left-4 right-4 md:left-8 md:right-auto md:max-w-xs p-4 md:p-6 rounded-2xl border border-white/10 shadow-xl">
+                            <p class="text-xl md:text-2xl font-reem italic chef-title">"نخبز بالسعادة لننشرها"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MENU / FLAVORS ========== -->
+    <section id="menu" class="menu-section py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 md:mb-20" data-aos="fade-up">
+                <span class="text-yellow-400 text-xs font-bold tracking-widest uppercase block mb-3">قائمة التميز</span>
+                <h2 class="text-4xl md:text-6xl font-reem font-bold mb-4 chef-title">أصنافنا المختارة</h2>
+                <div class="w-20 md:w-32 h-1 bg-yellow-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+                <!-- Card 1 -->
+                <div class="menu-card group rounded-3xl overflow-hidden relative" data-aos="fade-up">
+                    <div class="aspect-[4/5] md:aspect-square relative overflow-hidden">
+                        <img src="assets/hero.jpg" alt="ليمونازا الملكي"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <!-- Product info overlay -->
+                        <div class="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+                            <div class="product-info-card rounded-2xl p-4 md:p-5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex-1">
+                                        <h3 class="text-xl md:text-2xl font-bold font-reem product-name mb-1">ليمونازا
+                                            الملكي</h3>
+                                        <p class="product-desc text-xs md:text-sm leading-relaxed">وصفة ملكية بالليمون
+                                            الصنعاني الفاخر مع كريمة مخفوقة بالعسل الطبيعي</p>
+                                    </div>
+                                    <div class="flex items-end gap-1 flex-shrink-0 border-r-2 border-yellow-400 pr-3">
+                                        <span
+                                            class="text-2xl md:text-3xl font-bold font-montserrat product-price leading-none">500</span>
+                                        <!-- Yemen Riyal SVG -->
+                                        <svg class="h-7 md:h-8 w-auto text-yellow-400 mb-0.5" viewBox="0 0 80 90"
+                                            fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="26" y="5" width="9" height="56" />
+                                            <rect x="8" y="55" width="18" height="9" />
+                                            <rect x="45" y="5" width="9" height="36" />
+                                            <rect x="8" y="30" width="60" height="9" />
+                                            <rect x="54" y="44" width="20" height="9" />
+                                            <rect x="45" y="59" width="29" height="9" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="menu-card group rounded-3xl overflow-hidden relative" data-aos="fade-up"
+                    data-aos-delay="150">
+                    <div class="aspect-[4/5] md:aspect-square relative overflow-hidden">
+                        <img src="assets/chocolate.jpg" alt="حلم الشوكولاتة"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+                            <div class="product-info-card rounded-2xl p-4 md:p-5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex-1">
+                                        <h3 class="text-xl md:text-2xl font-bold font-reem product-name mb-1">حلم
+                                            الشوكولاتة</h3>
+                                        <p class="product-desc text-xs md:text-sm leading-relaxed">شوكولاتة بلجيكية
+                                            داكنة بحشوة الكراميل الحريري مع رشة الملح البحري الفاخر</p>
+                                    </div>
+                                    <div class="flex items-end gap-1 flex-shrink-0 border-r-2 border-yellow-400 pr-3">
+                                        <span
+                                            class="text-2xl md:text-3xl font-bold font-montserrat product-price leading-none">400</span>
+                                        <svg class="h-7 md:h-8 w-auto text-yellow-400 mb-0.5" viewBox="0 0 80 90"
+                                            fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="26" y="5" width="9" height="56" />
+                                            <rect x="8" y="55" width="18" height="9" />
+                                            <rect x="45" y="5" width="9" height="36" />
+                                            <rect x="8" y="30" width="60" height="9" />
+                                            <rect x="54" y="44" width="20" height="9" />
+                                            <rect x="45" y="59" width="29" height="9" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Strawberry -->
+                <div class="menu-card group rounded-3xl overflow-hidden relative" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div class="aspect-[4/5] md:aspect-square relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800&fit=crop"
+                            alt="الفراولة الوردية"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+                            <div class="product-info-card rounded-2xl p-4 md:p-5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex-1">
+                                        <h3 class="text-xl md:text-2xl font-bold font-reem product-name mb-1">كب كيك
+                                            الشوكلاته بكريمه التفاح</h3>
+                                        <p class="product-desc text-xs md:text-sm leading-relaxed">كب كيك الشوكلاته
+                                            البلجيكيه المصنوعه بعنايه بكريمه التفاح الحلوه</p>
+                                    </div>
+                                    <div class="flex items-end gap-1 flex-shrink-0 border-r-2 border-yellow-400 pr-3">
+                                        <span
+                                            class="text-2xl md:text-3xl font-bold font-montserrat product-price leading-none">350</span>
+                                        <svg class="h-7 md:h-8 w-auto text-yellow-400 mb-0.5" viewBox="0 0 80 90"
+                                            fill="currentColor">
+                                            <rect x="26" y="5" width="9" height="56" />
+                                            <rect x="8" y="55" width="18" height="9" />
+                                            <rect x="45" y="5" width="9" height="36" />
+                                            <rect x="8" y="30" width="60" height="9" />
+                                            <rect x="54" y="44" width="20" height="9" />
+                                            <rect x="45" y="59" width="29" height="9" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Red Velvet -->
+                <div class="menu-card group rounded-3xl overflow-hidden relative" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <div class="aspect-[4/5] md:aspect-square relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590080874088-eec64895b423?q=80&w=800&fit=crop"
+                            alt="ريد ڤلفت"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+                            <div class="product-info-card rounded-2xl p-4 md:p-5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex-1">
+                                        <h3 class="text-xl md:text-2xl font-bold font-reem product-name mb-1">كوكيز
+                                            الشوكلاته </h3>
+                                        <p class="product-desc text-xs md:text-sm leading-relaxed">كوكيز كلاسيكي ناعمه
+                                            بالكاكو المميز</p>
+                                    </div>
+                                    <div class="flex items-end gap-1 flex-shrink-0 border-r-2 border-yellow-400 pr-3">
+                                        <span
+                                            class="text-2xl md:text-3xl font-bold font-montserrat product-price leading-none">450</span>
+                                        <svg class="h-7 md:h-8 w-auto text-yellow-400 mb-0.5" viewBox="0 0 80 90"
+                                            fill="currentColor">
+                                            <rect x="26" y="5" width="9" height="56" />
+                                            <rect x="8" y="55" width="18" height="9" />
+                                            <rect x="45" y="5" width="9" height="36" />
+                                            <rect x="8" y="30" width="60" height="9" />
+                                            <rect x="54" y="44" width="20" height="9" />
+                                            <rect x="45" y="59" width="29" height="9" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="contact-section py-20 md:py-24 border-t border-white/5">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="contact-card rounded-3xl p-6 sm:p-8 md:p-12 relative overflow-hidden" data-aos="fade-up">
+                <div
+                    class="absolute top-0 right-0 w-48 h-48 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <div class="relative z-10">
+                    <div class="text-center mb-8 md:mb-10">
+                        <span class="text-yellow-400 text-xs font-bold tracking-widest uppercase block mb-3">تواصل
+                            معنا</span>
+                        <h2 class="text-3xl md:text-5xl font-reem font-bold mb-3 chef-title">اطلب الآن</h2>
+                        <p class="text-gray-400 text-sm">نحن هنا لتلبية طلباتك بكل حب وإتقان</p>
+                    </div>
+
+<form id="orderForm" action="https://formsubmit.co/kamalalbosi@gmail.com" method="POST" class="space-y-4">
+    <!-- Optional settings for FormSubmit -->
+    <input type="hidden" name="_subject" value="طلب جديد من Limonaza Cupcake! 🧁">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 chef-title">الاسم الكامل</label>
+                                <input type="text" name="name" placeholder="أدخل اسمك"
+                                    class="form-input w-full rounded-xl py-3 px-4 outline-none transition-all text-sm"
+                                    required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 chef-title">رقم الهاتف</label>
+                                <input type="tel" name="phone" placeholder="رقم موبايلك"
+                                    class="form-input w-full rounded-xl py-3 px-4 outline-none transition-all text-sm"
+                                    required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 chef-title">رابط الموقع أو اسم المنطقة</label>
+                            <input type="text" name="location" placeholder="انسخ رابط موقعك أو اكتب اسم المكان هنا"
+                                class="form-input w-full rounded-xl py-3 px-4 outline-none transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 chef-title">طلبك بالتفصيل</label>
+                            <textarea name="message" rows="4"
+                                placeholder="مثال: 2 حبة ليمونازا الملكي، 1 حلم الشوكولاتة..."
+                                class="form-input w-full rounded-xl py-3 px-4 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="btn-primary w-full py-4 rounded-xl font-bold text-base mt-2 transition-all">إرسال
+                            الطلب</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer-section py-10 md:py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="text-center md:text-right">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-3">
+                        <div class="bg-white p-2 rounded-xl">
+                            <img src="assets/logo.png" class="h-8 w-8 object-contain">
+                        </div>
+                        <span class="text-2xl font-reem font-bold text-white">Limonaza</span>
+                    </div>
+                    <p class="text-gray-500 text-xs tracking-widest uppercase leading-loose">فن الكب كيك الفاخر · اليمن
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center gap-5">
+                    <div class="flex gap-6">
+                        <a href="https://www.instagram.com/lxv.t/" target="_blank" class="footer-social"><i
+                                class="fab fa-instagram fa-xl"></i></a>
+                        <a href="https://wa.me/967781933369" target="_blank" class="footer-social"><i
+                                class="fab fa-whatsapp fa-xl"></i></a>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-white font-bold text-sm">Kamal Homadi Al-Bosi</p>
+                        <p class="text-gray-500 text-xs mt-1">© 2026 جميع الحقوق محفوظة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

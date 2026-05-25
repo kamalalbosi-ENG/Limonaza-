@@ -1,0 +1,244 @@
+/* ================================================
+   LIMONAZA CUPCAKE - THEME SYSTEM
+   ================================================ */
+
+/* ---- VARIABLES & THEMES ---- */
+:root {
+    /* Theme 1: Luxury Dark (Default) */
+    --primary: #FFEB3B;
+    --primary-hover: #FDD835;
+    --primary-glow: rgba(255, 235, 59, 0.3);
+    --bg-main: #0A0A0A;
+    --bg-sec: #111111;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --bg-nav: rgba(0, 0, 0, 0.85);
+    --text-main: #FFFFFF;
+    --text-muted: #9CA3AF;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --font-heading: 'Reem Kufi', serif;
+    --font-body: 'Cairo', sans-serif;
+    --font-alt: 'Montserrat', sans-serif;
+}
+
+body.theme-vibrant {
+    /* Theme 2: Katia Lima (Vibrant) */
+    --primary: #CA3668;
+    --primary-hover: #F2686F;
+    --primary-glow: rgba(202, 54, 104, 0.4);
+    --bg-main: #FFF9F5;
+    --bg-sec: #FFEEDD;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-nav: rgba(255, 249, 245, 0.95);
+    --text-main: #2D1414;
+    --text-muted: #4A3A32;
+    --border-color: rgba(202, 54, 104, 0.25);
+    --font-heading: 'Philosopher', sans-serif;
+}
+
+/* ---- RESET & BASE ---- */
+* {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+}
+
+/* ---- FONT CLASSES ---- */
+.font-reem     { font-family: var(--font-heading); }
+.font-montserrat { font-family: var(--font-alt); }
+.font-cairo    { font-family: var(--font-body); }
+
+/* ---- LAYOUT SECTIONS ---- */
+.hero-section    { background-color: var(--bg-main); }
+.chef-section    { background-color: var(--bg-sec); }
+.menu-section    { background-color: var(--bg-main); }
+.contact-section { background-color: var(--bg-sec); }
+.footer-section  { 
+    background-color: #000000; 
+    color: #FFFFFF !important;
+}
+.theme-vibrant .footer-section {
+    background-color: #CA3668;
+}
+
+/* ---- COMPONENTS ---- */
+
+/* Navigation */
+#navbar { 
+    background-color: #0A0A0A; /* Fallback for dark theme */
+    background: var(--bg-nav); 
+    border-bottom: 1px solid var(--border-color);
+}
+#mobile-menu {
+    background-color: #0A0A0A; /* Fallback */
+    background: var(--bg-nav);
+    border-color: var(--border-color);
+}
+.nav-link {
+    color: #FFFFFF; /* Fallback */
+    color: var(--text-main);
+    opacity: 1;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+/* Brand Text in Navbar */
+.logo-text {
+    font-family: var(--font-heading);
+    color: var(--primary) !important;
+}
+
+/* Hero image fix - prevent fading */
+.hero-img {
+    opacity: 1 !important;
+    filter: none !important;
+}
+.nav-link:hover {
+    color: var(--primary);
+    opacity: 1;
+}
+.nav-link::after {
+    background: var(--primary);
+}
+
+/* Theme Toggle Button Fix */
+#theme-toggle {
+    border-color: var(--border-color);
+    color: var(--text-main);
+    background: var(--bg-card);
+}
+#theme-toggle:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* CTA Button */
+.btn-cta {
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+body:not(.theme-vibrant) .btn-cta {
+    color: #000000 !important;
+}
+.btn-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 25px var(--primary-glow) !important;
+}
+
+/* Cards */
+.feature-card, .contact-card, .chef-quote, .product-info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(16px);
+}
+
+/* Typography Accent - Artistic & Sweet */
+.title-accent {
+    font-family: 'Aref Ruqaa', serif;
+    font-style: normal;
+    font-weight: 700;
+    color: #CA3668 !important; /* Always pink/sweet */
+    margin: 0 5px;
+    display: inline-block;
+    text-shadow: 2px 2px 0px rgba(242, 104, 111, 0.2);
+    transform: rotate(-1deg);
+}
+
+/* Product Card Typography */
+.product-name { color: #FFFFFF; }
+.product-desc { color: #D1D5DB; }
+.product-price { color: #FFFFFF; }
+
+.theme-vibrant .product-name { color: var(--text-main); }
+.theme-vibrant .product-desc { color: var(--text-muted); }
+.theme-vibrant .product-price { color: var(--text-main); }
+
+.theme-vibrant .product-info-card {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Text Overrides */
+.chef-title, .hero-title, .hero-badge { color: var(--text-main); }
+.chef-text, .hero-subtitle, .text-gray-400 { color: var(--text-muted); }
+
+/* Primary Accents */
+.text-yellow-400 { color: var(--primary) !important; }
+.bg-yellow-400 { background-color: var(--primary) !important; }
+.border-yellow-400 { border-color: var(--primary) !important; }
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    color: #FFFFFF;
+}
+body:not(.theme-vibrant) .btn-primary {
+    color: #000000;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 8px 25px var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+/* Forms */
+.form-input {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+.form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Social icons */
+.footer-social {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    transition: transform 0.3s ease, color 0.3s ease;
+    padding: 0;
+}
+.footer-social:hover {
+    color: var(--primary);
+    transform: scale(1.2);
+}
+
+.footer-section p {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.footer-section .text-white {
+    color: #FFFFFF !important;
+}
+
+/* Specific contrast fix for vibrant footer */
+.theme-vibrant .footer-section p {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 6px; }
+
+/* ---- ANIMATIONS ---- */
+[data-aos] { will-change: transform, opacity; }
+
+/* Desktop Specifics */
+@media (min-width: 768px) {
+    .hero-img { transform: rotate(-2deg); }
+    .hero-img:hover { transform: rotate(0deg); transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+}
+
+/* Custom Palette for Katia Lima Theme - Using Tailwind Bridge */
+.theme-vibrant .text-brand-pink   { color: #CA3668 !important; }
+.theme-vibrant .text-brand-coral  { color: #F2686F !important; }
+.theme-vibrant .text-brand-orange { color: #F68E53 !important; }
+.theme-vibrant .bg-brand-pink     { background-color: #CA3668 !important; }
+.theme-vibrant .bg-brand-coral    { background-color: #F2686F !important; }
+
